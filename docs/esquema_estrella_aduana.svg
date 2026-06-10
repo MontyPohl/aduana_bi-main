@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2200" height="1500" viewBox="0 0 2200 1500">
+  <defs>
+    <style>
+      .bg { fill: #f6f8fb; }
+      .title { font-family: Arial, sans-serif; font-size: 42px; font-weight: 700; fill: #162033; }
+      .subtitle { font-family: Arial, sans-serif; font-size: 22px; fill: #526071; }
+      .fact { fill: #19324d; stroke: #10253a; stroke-width: 3; }
+      .dim { fill: #ffffff; stroke: #8aa0b5; stroke-width: 2.5; }
+      .dim-green { fill: #edf7f3; stroke: #65a487; stroke-width: 2.5; }
+      .dim-gold { fill: #fff7e6; stroke: #d59a2f; stroke-width: 2.5; }
+      .head { font-family: Arial, sans-serif; font-size: 22px; font-weight: 700; fill: #172033; }
+      .fact-head { font-family: Arial, sans-serif; font-size: 28px; font-weight: 700; fill: #ffffff; }
+      .text { font-family: Arial, sans-serif; font-size: 18px; fill: #2c3745; }
+      .small { font-family: Arial, sans-serif; font-size: 16px; fill: #526071; }
+      .fact-text { font-family: Arial, sans-serif; font-size: 18px; fill: #eef5ff; }
+      .fact-small { font-family: Arial, sans-serif; font-size: 16px; fill: #cbdcf0; }
+      .key { font-family: Arial, sans-serif; font-size: 17px; font-weight: 700; fill: #0f5f8f; }
+      .line { stroke: #6d7f91; stroke-width: 3; fill: none; opacity: 0.72; }
+      .note { font-family: Arial, sans-serif; font-size: 18px; fill: #5b6876; }
+    </style>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="2200" height="1500"/>
+  <text class="title" x="1100" y="70" text-anchor="middle">Modelo Estrella - Data Warehouse Aduana DNIT</text>
+  <text class="subtitle" x="1100" y="110" text-anchor="middle">Fact central a nivel despacho_cifrado + item + subitem</text>
+
+  <!-- Connectors behind cards -->
+  <g>
+    <line class="line" x1="950" y1="575" x2="390" y2="230"/>
+    <line class="line" x1="1100" y1="575" x2="1100" y2="230"/>
+    <line class="line" x1="1250" y1="575" x2="1810" y2="230"/>
+
+    <line class="line" x1="890" y1="690" x2="390" y2="500"/>
+    <line class="line" x1="1310" y1="690" x2="1810" y2="500"/>
+
+    <line class="line" x1="890" y1="835" x2="390" y2="770"/>
+    <line class="line" x1="1310" y1="835" x2="1810" y2="770"/>
+
+    <line class="line" x1="925" y1="985" x2="390" y2="1040"/>
+    <line class="line" x1="1275" y1="985" x2="1810" y2="1040"/>
+
+    <line class="line" x1="1000" y1="1065" x2="730" y2="1260"/>
+    <line class="line" x1="1100" y1="1065" x2="1100" y2="1260"/>
+    <line class="line" x1="1200" y1="1065" x2="1470" y2="1260"/>
+  </g>
+
+  <!-- Top cards -->
+  <rect class="dim-green" x="170" y="160" rx="10" ry="10" width="440" height="150"/>
+  <text class="head" x="205" y="200">dim_fecha</text>
+  <text class="key" x="205" y="232">PK id_fecha</text>
+  <text class="text" x="205" y="262">fecha, anio, mes, trimestre</text>
+  <text class="small" x="205" y="288">anio_mes para analisis temporal</text>
+
+  <rect class="dim" x="880" y="160" rx="10" ry="10" width="440" height="150"/>
+  <text class="head" x="915" y="200">dim_operacion</text>
+  <text class="key" x="915" y="232">PK id_operacion</text>
+  <text class="text" x="915" y="262">operacion</text>
+  <text class="small" x="915" y="288">importacion / exportacion</text>
+
+  <rect class="dim-gold" x="1590" y="160" rx="10" ry="10" width="440" height="150"/>
+  <text class="head" x="1625" y="200">dim_producto</text>
+  <text class="key" x="1625" y="232">PK id_producto</text>
+  <text class="text" x="1625" y="262">posicion_ncm, rubro</text>
+  <text class="small" x="1625" y="288">capitulo, partida, descripcion</text>
+
+  <!-- Left column -->
+  <rect class="dim" x="150" y="430" rx="10" ry="10" width="480" height="150"/>
+  <text class="head" x="185" y="470">dim_destinacion</text>
+  <text class="key" x="185" y="502">PK id_destinacion</text>
+  <text class="text" x="185" y="532">cod_destinacion</text>
+  <text class="small" x="185" y="558">clasificacion derivada desde CSV</text>
+
+  <rect class="dim" x="150" y="700" rx="10" ry="10" width="480" height="150"/>
+  <text class="head" x="185" y="740">dim_aduana</text>
+  <text class="key" x="185" y="772">PK id_aduana</text>
+  <text class="text" x="185" y="802">aduana</text>
+
+  <rect class="dim" x="150" y="970" rx="10" ry="10" width="480" height="150"/>
+  <text class="head" x="185" y="1010">dim_medio_transporte</text>
+  <text class="key" x="185" y="1042">PK id_medio_transporte</text>
+  <text class="text" x="185" y="1072">medio_transporte</text>
+
+  <!-- Right column -->
+  <rect class="dim" x="1570" y="430" rx="10" ry="10" width="480" height="150"/>
+  <text class="head" x="1605" y="470">dim_regimen</text>
+  <text class="key" x="1605" y="502">PK id_regimen</text>
+  <text class="text" x="1605" y="532">regimen</text>
+
+  <rect class="dim-green" x="1570" y="700" rx="10" ry="10" width="480" height="150"/>
+  <text class="head" x="1605" y="740">dim_pais</text>
+  <text class="key" x="1605" y="772">PK id_pais</text>
+  <text class="text" x="1605" y="802">codigo_pais, descripcion_pais</text>
+  <text class="small" x="1605" y="828">usada como origen y destino</text>
+
+  <rect class="dim" x="1570" y="970" rx="10" ry="10" width="480" height="150"/>
+  <text class="head" x="1605" y="1010">dim_unidad_medida</text>
+  <text class="key" x="1605" y="1042">PK id_unidad_medida</text>
+  <text class="text" x="1605" y="1072">unidad_medida</text>
+
+  <!-- Center fact -->
+  <rect class="fact" x="790" y="540" rx="14" ry="14" width="620" height="560"/>
+  <text class="fact-head" x="1100" y="595" text-anchor="middle">fact_aduana_item</text>
+  <text class="fact-small" x="1100" y="628" text-anchor="middle">1 fila por despacho_cifrado + item + subitem</text>
+
+  <text class="fact-text" x="835" y="680">PK id_fact</text>
+  <text class="fact-text" x="835" y="715">despacho_cifrado, item, subitem</text>
+
+  <text class="fact-text" x="835" y="770">Claves foraneas</text>
+  <text class="fact-small" x="835" y="802">fecha_oficializacion, fecha_cancelacion</text>
+  <text class="fact-small" x="835" y="830">operacion, destinacion, regimen, aduana</text>
+  <text class="fact-small" x="835" y="858">pais_origen, pais_destino, producto</text>
+  <text class="fact-small" x="835" y="886">medio_transporte, canal, unidad_medida</text>
+  <text class="fact-small" x="835" y="914">acuerdo, marca</text>
+
+  <text class="fact-text" x="835" y="970">Medidas principales</text>
+  <text class="fact-small" x="835" y="1002">cantidad_estadistica, kilo_neto, kilo_bruto</text>
+  <text class="fact-small" x="835" y="1030">fob_usd, flete_usd, seguro_usd</text>
+  <text class="fact-small" x="835" y="1058">imponible_usd, imponible_gs, tributos</text>
+
+  <!-- Bottom cards -->
+  <rect class="dim" x="510" y="1220" rx="10" ry="10" width="440" height="150"/>
+  <text class="head" x="545" y="1260">dim_acuerdo</text>
+  <text class="key" x="545" y="1292">PK id_acuerdo</text>
+  <text class="text" x="545" y="1322">acuerdo</text>
+
+  <rect class="dim" x="880" y="1220" rx="10" ry="10" width="440" height="150"/>
+  <text class="head" x="915" y="1260">dim_canal</text>
+  <text class="key" x="915" y="1292">PK id_canal</text>
+  <text class="text" x="915" y="1322">canal</text>
+
+  <rect class="dim" x="1250" y="1220" rx="10" ry="10" width="440" height="150"/>
+  <text class="head" x="1285" y="1260">dim_marca</text>
+  <text class="key" x="1285" y="1292">PK id_marca</text>
+  <text class="text" x="1285" y="1322">marca_item</text>
+
+  <text class="note" x="1100" y="1440" text-anchor="middle">Las vistas OLAP deduplican metricas de item por despacho_cifrado + item para evitar doble conteo cuando existen varios subitems.</text>
+</svg>

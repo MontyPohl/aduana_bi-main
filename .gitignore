@@ -1,0 +1,100 @@
+# Python cache and bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Virtual environments and local Python installs
+.venv/
+venv/
+env/
+ENV/
+
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+!.env.template
+
+# BI/data outputs: keep the repo lightweight and reproducible
+data_lake/
+db/
+DUCKDB/
+duckdb/
+*.duckdb
+*.duckdb.*
+*.parquet
+*.csv
+*.xlsx
+*.xls
+!docs/*.xlsx
+
+# SQL support files excluded from GitHub submission
+sql/
+*.sql
+
+# Reference projects and development-only utilities
+tools/
+
+# Draft documents not needed in final delivery
+docs/INFORME_FINAL_BORRADOR.md
+
+# Power BI files are usually large binary artifacts
+*.pbix
+*.pbit
+*.pbip/
+pbi/
+
+# Generated reports and images
+reportes/
+outputs/
+export/
+exports/
+*.png
+*.jpg
+*.jpeg
+*.gif
+!graficos/*.png
+
+# Logs and temporary files
+logs/
+*.log
+*.log.*
+*.tmp
+*.temp
+*.bak
+*.backup
+*.orig
+*.rej
+*~
+
+# Build/package artifacts
+build/
+dist/
+*.egg-info/
+.eggs/
+wheels/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE/editor local files
+.vscode/
+.idea/
+*.iml
+*.sublime-project
+*.sublime-workspace
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+*.lnk
