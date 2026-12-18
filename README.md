@@ -8,7 +8,7 @@ Solución de Inteligencia de Negocios sobre los datos de comercio exterior publi
 
 ## En números
 
-| | |
+| Indicador | Valor |
 |---|---|
 | Subitems procesados | **5.054.024** |
 | Items distintos | 2.465.253 |
@@ -21,13 +21,13 @@ Solución de Inteligencia de Negocios sobre los datos de comercio exterior publi
 
 ```mermaid
 flowchart LR
-    A[12 CSV mensuales DNIT] --> B[Bronze<br/>originales sin modificar]
-    B --> C[Silver<br/>Parquet limpio y tipado]
-    C --> D[Staging<br/>DuckDB]
-    D --> E[12 dimensiones<br/>+ fact_aduana_item]
-    E --> F[Vistas y tablas OLAP]
-    E --> G[Gold<br/>Parquet para Power BI]
-    F --> H[Consultas y dashboards]
+    A["12 CSV mensuales DNIT"] --> B["Bronze: originales"]
+    B --> C["Silver: Parquet limpio"]
+    C --> D["Staging en DuckDB"]
+    D --> E["Modelo estrella: 12 dimensiones y fact"]
+    E --> F["Vistas y tablas OLAP"]
+    E --> G["Gold: Parquet para Power BI"]
+    F --> H["Consultas y dashboards"]
 ```
 
 | Capa | Ubicación | Contenido |
